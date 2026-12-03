@@ -41,6 +41,12 @@ export default function AdminDashboardPage() {
   const [urgencyFilter, setUrgencyFilter] = useState<Urgency | ''>('');
   const [buildingFilter, setBuildingFilter] = useState('');
   const [search, setSearch] = useState('');
+  const [debouncedSearch, setDebouncedSearch] = useState('');
+
+  useEffect(() => {
+    const timer = setTimeout(() => setDebouncedSearch(search), 400);
+    return () => clearTimeout(timer);
+  }, [search]);
 
   const loadData = useCallback(
     async (manual = false) => {
@@ -54,7 +60,7 @@ export default function AdminDashboardPage() {
             category: categoryFilter,
             urgency: urgencyFilter,
             building: buildingFilter,
-            search,
+            search: debouncedSearch,
             sort: 'priority',
           }),
         ]);
@@ -70,7 +76,7 @@ export default function AdminDashboardPage() {
         setRefreshing(false);
       }
     },
-    [statusFilter, categoryFilter, urgencyFilter, buildingFilter, search, showToast]
+    [statusFilter, categoryFilter, urgencyFilter, buildingFilter,debouncedSearch, showToast]
   );
 
   useEffect(() => {
@@ -259,11 +265,13 @@ export default function AdminDashboardPage() {
         </div>
       ) : complaints.length === 0 ? (
         <div className="bg-white rounded-2xl border border-slate-200 p-10 text-center space-y-3">
-          <h2 className="text-base font-semibold text-slate-900">
-            No complaints match these filters
+                    <h2 className="text-base font-semibold text-slate-900">
+            {hasFilters ? 'No complaints match these filters' : 'No complaints yet'}
           </h2>
           <p className="text-sm text-slate-500">
-            Try clearing your search or status filters to see all campus tickets.
+            {hasFilters
+              ? 'Try clearing your search or status filters to see all campus tickets.'
+              : 'New complaints from students will show up here.'}
           </p>
           {hasFilters && (
             <button
