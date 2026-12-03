@@ -121,51 +121,7 @@ export default function WelcomePage() {
               </div>
             </div>
 
-            {/* Visual Before/After Showcase Card */}
-            <div className="lg:col-span-6">
-              <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 space-y-4">
-                <div className="grid grid-cols-2 gap-3">
-                  <div className="space-y-2">
-                    <div className="aspect-[4/3] rounded-xl overflow-hidden bg-slate-100 relative">
-                      <img
-                        src="/src/assets/images/campus_electrical_switchboard_1795393897374.jpg"
-                        alt="Reported damaged switchboard outside Computer Lab"
-                        referrerPolicy="no-referrer"
-                        className="w-full h-full object-cover"
-                      />
-                      <span className="absolute bottom-2 left-2 bg-slate-900/80 text-white text-xs font-medium px-2 py-0.5 rounded-md">
-                        Reported
-                      </span>
-                    </div>
-                    <p className="text-xs text-slate-600 font-medium">
-                      Block A · Outside Lab 2
-                    </p>
-                  </div>
-
-                  <div className="space-y-2">
-                    <div className="aspect-[4/3] rounded-xl overflow-hidden bg-slate-100 relative">
-                      <img
-                        src="/src/assets/images/campus_repaired_proof_1795393897726.jpg"
-                        alt="Verified repaired electrical switchboard proof photo"
-                        referrerPolicy="no-referrer"
-                        className="w-full h-full object-cover"
-                      />
-                      <span className="absolute bottom-2 left-2 bg-emerald-700/90 text-white text-xs font-medium px-2 py-0.5 rounded-md">
-                        Proof Photo
-                      </span>
-                    </div>
-                    <p className="text-xs text-emerald-700 font-medium">
-                      Resolved · Verified Fix
-                    </p>
-                  </div>
-                </div>
-
-                <div className="border-t border-slate-100 pt-3 flex items-center justify-between text-xs text-slate-500">
-                  <span>Auto-routed to Electrical · Priority Score 164</span>
-                  <span className="font-mono text-slate-700 font-semibold">SNR-0001</span>
-                </div>
-              </div>
-            </div>
+            
           </div>
         </section>
 
