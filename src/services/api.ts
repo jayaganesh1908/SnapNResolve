@@ -95,7 +95,7 @@ const complaintsStore: MockComplaintRecord[] = INITIAL_COMPLAINTS.map((c) => ({
 
 let nextUserId = Math.max(...usersStore.map((u) => u.id), 10) + 1;
 let nextTechId = Math.max(...techniciansStore.map((t) => t.id), 10) + 1;
-let nextComplaintId = Math.max(...complaintsStore.map((c) => c.id), 15) + 1;
+let nextComplaintId = Math.max(...complaintsStore.map((c) => c.id),0) + 1;
 let nextHistoryId = 500;
 
 function makeMockToken(userId: number): string {

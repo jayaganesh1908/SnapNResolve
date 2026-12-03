@@ -1,17 +1,17 @@
 import { Category, Status, Urgency } from '../types';
 
 export const BUILDINGS: string[] = [
-  'Block A',
-  'Block B',
-  'Block C',
-  'Library',
-  'Canteen',
-  'Auditorium',
-  'Boys Hostel',
-  'Girls Hostel',
-  'Admin Office',
+  'Library or New Block',
+  'MBA Block',
+  'Commerce Block',
+  'Biochemistry Block',
+  'Science Block',
+  'Examination Branch',
+  'Canteen1',
+  'Canteen2',
+  'IT Block',
   'Parking',
-  'Playground',
+  'Vivek Bharathi',
   'Other',
 ];
 
